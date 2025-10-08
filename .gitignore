@@ -1,0 +1,10 @@
+# package directories
+node_modules
+jspm_packages
+.idea
+.vscode
+# Serverless directories
+.serverless
+*.*bak*
+.env
+output
