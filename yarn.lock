@@ -1548,14 +1548,14 @@ picocolors@^1.1.1:
   resolved "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz"
   integrity sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==
 
-polotno-node@^2.12.27:
-  version "2.12.27"
-  resolved "https://registry.yarnpkg.com/polotno-node/-/polotno-node-2.12.27.tgz#ad6d70cc9d63d56f89140d86efc54fad39315807"
-  integrity sha512-RjbUrreSgbp4Q8pU+Ya1H0tl2I9YO9+h7X274RdDBTFOmjBGeFcVZ42UWLApGwaYvY7d9Vexe5VbvZglgX4WJw==
+polotno-node@^2.12.29:
+  version "2.12.29"
+  resolved "https://registry.yarnpkg.com/polotno-node/-/polotno-node-2.12.29.tgz#4d12a052a52a599bdfd81bcc49a574edabf2798f"
+  integrity sha512-XlJddGjPf36JXE9Z3ts6Sp0y7IV9Tago/eL5POcJHOM8K0zAUPDZgpeywpXfwHEClIPudfMGek9+3/cF3R1d3A==
   dependencies:
     "@sparticuz/chromium" "^141.0.0"
-    puppeteer "^24.23.0"
-    puppeteer-core "^24.23.0"
+    puppeteer "24.23.0"
+    puppeteer-core "24.23.0"
     tmp "^0.2.5"
 
 progress@^2.0.3:
@@ -1590,7 +1590,7 @@ pump@^3.0.0:
     end-of-stream "^1.1.0"
     once "^1.3.1"
 
-puppeteer-core@24.23.0, puppeteer-core@^24.23.0:
+puppeteer-core@24.23.0:
   version "24.23.0"
   resolved "https://registry.yarnpkg.com/puppeteer-core/-/puppeteer-core-24.23.0.tgz#1f84abafa480358652ae8df340af984438173a14"
   integrity sha512-yl25C59gb14sOdIiSnJ08XiPP+O2RjuyZmEG+RjYmCXO7au0jcLf7fRiyii96dXGUBW7Zwei/mVKfxMx/POeFw==
@@ -1603,7 +1603,7 @@ puppeteer-core@24.23.0, puppeteer-core@^24.23.0:
     webdriver-bidi-protocol "0.3.6"
     ws "^8.18.3"
 
-puppeteer@^24.23.0:
+puppeteer@24.23.0:
   version "24.23.0"
   resolved "https://registry.yarnpkg.com/puppeteer/-/puppeteer-24.23.0.tgz#fa3c1bffc1b40c3d7a59b9463d444ff4be69f5c7"
   integrity sha512-BVR1Lg8sJGKXY79JARdIssFWK2F6e1j+RyuJP66w4CUmpaXjENicmA3nNpUXA8lcTdDjAndtP+oNdni3T/qQqA==
