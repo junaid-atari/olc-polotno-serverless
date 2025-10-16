@@ -1,5 +1,6 @@
 const { createInstance } = require('polotno-node');
 const { getPolotnoApiKey } = require('./request');
+const { emptyTmpDir } = require('./filesystem');
 const { checkTemplateJson } = require('./validator');
 
 /**
@@ -14,16 +15,52 @@ const { checkTemplateJson } = require('./validator');
  */
 
 const renderJSON = async (json, options = {}) => {
-  const instance = await createInstance({
-    key: getPolotnoApiKey(),
-  });
+  let instance = null;
 
-  const base64 = await instance.jsonToPDFBase64(json, options);
+  try {
+    const browser = await puppeteer.launch({
+      args: [
+        ...chromium.args,
+        '--no-sandbox',
+        '--hide-scrollbars',
+        '--disable-web-security',
+        '--allow-file-access-from-files',
+        '--disable-dev-shm-usage',
+      ],
+      defaultViewport: chromium.defaultViewport,
+      executablePath: await chromium.executablePath(),
+      headless: 'new',
+      ignoreHTTPSErrors: true,
+      protocolTimeout: 60 * 60 * 1000,
+    });
 
-  // close instance
-  await instance.close();
+    instance = await createInstance({
+      key: getPolotnoApiKey(),
+      browser,
+    });
+  } catch (e) {
+    if (instance) {
+      // close instance
+      await instance.close();
+    }
 
-  return base64;
+    // cleanup tmp dir since the lambda is stateless
+    emptyTmpDir();
+
+    throw e;
+  }
+
+  try {
+    return await instance.jsonToPDFBase64(json, options);
+  } catch (e) {
+    throw e;
+  } finally {
+    // close instance
+    await instance.close();
+
+    // cleanup tmp dir since the lambda is stateless
+    emptyTmpDir();
+  }
 };
 
 /**
